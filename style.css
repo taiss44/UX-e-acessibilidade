@@ -1,0 +1,462 @@
+/* --- DESIGN TOKENS & ACESSIBILIDADE --- */
+:root {
+    /* Cores Padrão (Tema Claro e Confortável) */
+    --bg-principal: #f4f6f9;
+    --bg-card: #ffffff;
+    --texto-principal: #1e293b;
+    --texto-secundario: #475569;
+    --cor-primaria: #0284c7;
+    /* Azul seguro e confiável */
+    --cor-primaria-hover: #0369a1;
+    --cor-sucesso: #16a34a;
+    --cor-alerta: #dc2626;
+    --cor-borda: #cbd5e1;
+
+    /* Tipografia Acessível */
+    --fonte-familia: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --tamanho-base: 18px;
+    /* Fonte base maior para idosos */
+    --espacamento-foco: 4px;
+}
+
+/* --- MODO ALTO CONTRASTE --- */
+body.alto-contraste {
+    --bg-principal: #000000;
+    --bg-card: #121212;
+    --texto-principal: #ffff00;
+    /* Amarelo no preto para máxima leitura */
+    --texto-secundario: #ffffff;
+    --cor-primaria: #ffff00;
+    --cor-primaria-hover: #ffffff;
+    --cor-sucesso: #00ff00;
+    --cor-alerta: #ff0000;
+    --cor-borda: #ffff00;
+}
+
+/* --- RESET & CONFIGURAÇÃO GERAL --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fonte-familia);
+    font-size: var(--tamanho-base);
+    line-height: 1.6;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    transition: background-color 0.3s, color 0.3s;
+    padding-bottom: 80px;
+    /* Espaço para o menu inferior no mobile */
+}
+
+/* Elementos interativos devem ter indicador visual forte ao focar (Teclado) */
+button:focus,
+a:focus,
+select:focus {
+    outline: var(--espacamento-foco) solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+/* --- BARRA DE ACESSIBILIDADE SUPERIOR --- */
+.barra-acessibilidade {
+    background-color: var(--texto-principal);
+    color: var(--bg-card);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.marca-topo {
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.botoes-acessibilidade {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-acessibilidade {
+    background: var(--bg-card);
+    color: var(--texto-principal);
+    border: 2px solid var(--cor-borda);
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 48px;
+    /* Tamanho mínimo de toque recomendado (Apple/Google) */
+}
+
+.btn-acessibilidade:hover {
+    filter: brightness(0.9);
+}
+
+/* --- CABEÇALHO --- */
+header {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+body.alto-contraste header {
+    background: var(--bg-card);
+    border-bottom: 3px solid var(--cor-borda);
+    color: var(--texto-principal);
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* --- LAYOUT E NAVEGAÇÃO PRINCIPAL --- */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Navegação por Abas Grandes */
+.abas-navegacao {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.aba-btn {
+    background-color: var(--bg-card);
+    color: var(--texto-principal);
+    border: 3px solid var(--cor-borda);
+    padding: 15px 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 80px;
+}
+
+.aba-btn.ativa {
+    background-color: var(--cor-primaria);
+    color: white;
+    border-color: var(--cor-primaria);
+}
+
+body.alto-contraste .aba-btn.ativa {
+    background-color: var(--texto-principal);
+    color: var(--bg-principal);
+    border-color: var(--texto-principal);
+}
+
+.aba-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* --- SEÇÕES DE CONTEÚDO --- */
+.secao-conteudo {
+    display: none;
+    /* Escondido por padrão, JavaScript mostra a ativa */
+}
+
+.secao-conteudo.ativa {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- CARDS DE DICAS --- */
+.card-dica {
+    background-color: var(--bg-card);
+    border: 2px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.topo-dica {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--cor-borda);
+    padding-bottom: 12px;
+}
+
+.icone-dica {
+    font-size: 2rem;
+    background: rgba(2, 132, 199, 0.1);
+    padding: 10px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+}
+
+body.alto-contraste .icone-dica {
+    background: transparent;
+    border: 2px solid var(--cor-borda);
+}
+
+.titulo-dica {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.lista-passos {
+    list-style-type: none;
+    margin-top: 15px;
+}
+
+.lista-passos li {
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+}
+
+.lista-passos li::before {
+    content: "✓";
+    position: absolute;
+    left: 5px;
+    color: var(--cor-sucesso);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* --- INTERATIVIDADE: SIMULADOR DE GOLPES --- */
+.painel-simulador {
+    background-color: var(--bg-card);
+    border: 3px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.mensagem-celular {
+    background-color: #e5e7eb;
+    color: black;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px auto;
+    max-width: 350px;
+    border-left: 5px solid var(--cor-primaria);
+    font-family: sans-serif;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mensagem-celular .remetente {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #4b5563;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.mensagem-celular .texto-msg {
+    font-size: 1rem;
+    word-break: break-word;
+}
+
+.mensagem-celular .link-falso {
+    color: #2563eb;
+    text-decoration: underline;
+    display: block;
+    margin-top: 5px;
+}
+
+.botoes-decisao {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.btn-decisao {
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    border: none;
+    flex: 1;
+    max-width: 200px;
+    color: white;
+    transition: transform 0.2s;
+    min-height: 50px;
+}
+
+.btn-decisao.confiar {
+    background-color: var(--cor-sucesso);
+}
+
+.btn-decisao.bloquear {
+    background-color: var(--cor-alerta);
+}
+
+.btn-decisao:hover {
+    transform: scale(1.05);
+}
+
+/* Caixa de Resultado do Simulador */
+.resultado-simulador {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    display: none;
+    text-align: center;
+    font-weight: bold;
+}
+
+.resultado-simulador.sucesso {
+    background-color: rgba(22, 163, 74, 0.15);
+    border: 3px solid var(--cor-sucesso);
+    color: var(--cor-sucesso);
+}
+
+.resultado-simulador.erro {
+    background-color: rgba(220, 38, 38, 0.15);
+    border: 3px solid var(--cor-alerta);
+    color: var(--cor-alerta);
+}
+
+body.alto-contraste .resultado-simulador.sucesso,
+body.alto-contraste .resultado-simulador.erro {
+    background-color: var(--bg-card);
+    color: var(--texto-principal);
+    border-color: var(--cor-borda);
+}
+
+/* --- BOTÃO DE EMERGÊNCIA (TELEFONEÚTIL) --- */
+.card-contato {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-card);
+    border: 2px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.numero-emergencia {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-alerta);
+}
+
+body.alto-contraste .numero-emergencia {
+    color: var(--texto-principal);
+}
+
+.btn-ligar {
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+}
+
+body.alto-contraste .btn-ligar {
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    border: 2px solid var(--cor-borda);
+}
+
+/* --- LEITOR DE ÁUDIO INTEGRADO --- */
+.btn-ouvir {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+body.alto-contraste .btn-ouvir {
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    border: 2px solid var(--cor-borda);
+}
+
+/* --- FOOTER INFORMATIVO --- */
+footer {
+    background-color: var(--texto-principal);
+    color: var(--bg-card);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 600px) {
+    .abas-navegacao {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .barra-acessibilidade {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .botoes-acessibilidade {
+        justify-content: space-between;
+    }
+}

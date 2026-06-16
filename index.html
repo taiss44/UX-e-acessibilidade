@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<link rel=""styilesheet" href=""style.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viva Seguro - Segurança Digital para a Melhor Idade</title>
+    /* --- DESIGN TOKENS & ACESSIBILIDADE --- */
+    :root {
+    /* Cores Padrão (Tema Claro e Confortável) */
+    --bg-principal: #f4f6f9;
+    --bg-card: #ffffff;
+    --texto-principal: #1e293b;
+    --texto-secundario: #475569;
+    --cor-primaria: #0284c7; /* Azul seguro e confiável */
+    --cor-primaria-hover: #0369a1;
+    --cor-sucesso: #16a34a;
+    --cor-alerta: #dc2626;
+    --cor-borda: #cbd5e1;
+
+    /* Tipografia Acessível */
+    --fonte-familia: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --tamanho-base: 18px; /* Fonte base maior para idosos */
+    --espacamento-foco: 4px;
+    }
+
+    /* --- MODO ALTO CONTRASTE --- */
+    body.alto-contraste {
+    --bg-principal: #000000;
+    --bg-card: #121212;
+    --texto-principal: #ffff00; /* Amarelo no preto para máxima leitura */
+    --texto-secundario: #ffffff;
+    --cor-primaria: #ffff00;
+    --cor-primaria-hover: #ffffff;
+    --cor-sucesso: #00ff00;
+    --cor-alerta: #ff0000;
+    --cor-borda: #ffff00;
+    }
+
+    /* --- RESET & CONFIGURAÇÃO GERAL --- */
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    }
+
+    body {
+    font-family: var(--fonte-familia);
+    font-size: var(--tamanho-base);
+    line-height: 1.6;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    transition: background-color 0.3s, color 0.3s;
+    padding-bottom: 80px; /* Espaço para o menu inferior no mobile */
+    }
+
+    /* Elementos interativos devem ter indicador visual forte ao focar (Teclado) */
+    button:focus, a:focus, select:focus {
+    outline: var(--espacamento-foco) solid var(--cor-primaria);
+    outline-offset: 2px;
+    }
+
+    /* --- BARRA DE ACESSIBILIDADE SUPERIOR --- */
+    .barra-acessibilidade {
+    background-color: var(--texto-principal);
+    color: var(--bg-card);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    }
+
+    .marca-topo {
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    }
+
+    .botoes-acessibilidade {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    }
+
+    .btn-acessibilidade {
+    background: var(--bg-card);
+    color: var(--texto-principal);
+    border: 2px solid var(--cor-borda);
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 48px; /* Tamanho mínimo de toque recomendado (Apple/Google) */
+    }
+
+    .btn-acessibilidade:hover {
+    filter: brightness(0.9);
+    }
+
+    /* --- CABEÇALHO --- */
+    header {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    }
+
+    body.alto-contraste header {
+    background: var(--bg-card);
+    border-bottom: 3px solid var(--cor-borda);
+    color: var(--texto-principal);
+    }
+
+    header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    }
+
+    header p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+    }
+
+    /* --- LAYOUT E NAVEGAÇÃO PRINCIPAL --- */
+    .container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 15px;
+    }
+
+    /* Navegação por Abas Grandes */
+    .abas-navegacao {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+    }
+
+    .aba-btn {
+    background-color: var(--bg-card);
+    color: var(--texto-principal);
+    border: 3px solid var(--cor-borda);
+    padding: 15px 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 80px;
+    }
+
+    .aba-btn.ativa {
+    background-color: var(--cor-primaria);
+    color: white;
+    border-color: var(--cor-primaria);
+    }
+
+    body.alto-contraste .aba-btn.ativa {
+    background-color: var(--texto-principal);
+    color: var(--bg-principal);
+    border-color: var(--texto-principal);
+    }
+
+    .aba-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* --- SEÇÕES DE CONTEÚDO --- */
+    .secao-conteudo {
+    display: none; /* Escondido por padrão, JavaScript mostra a ativa */
+    }
+
+    .secao-conteudo.ativa {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- CARDS DE DICAS --- */
+    .card-dica {
+    background-color: var(--bg-card);
+    border: 2px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .topo-dica {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--cor-borda);
+    padding-bottom: 12px;
+    }
+
+    .icone-dica {
+    font-size: 2rem;
+    background: rgba(2, 132, 199, 0.1);
+    padding: 10px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    }
+
+    body.alto-contraste .icone-dica {
+    background: transparent;
+    border: 2px solid var(--cor-borda);
+    }
+
+    .titulo-dica {
+    font-size: 1.4rem;
+    font-weight: bold;
+    }
+
+    .lista-passos {
+    list-style-type: none;
+    margin-top: 15px;
+    }
+
+    .lista-passos li {
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    }
+
+    .lista-passos li::before {
+    content: "✓";
+    position: absolute;
+    left: 5px;
+    color: var(--cor-sucesso);
+    font-weight: bold;
+    font-size: 1.2rem;
+    }
+
+    /* --- INTERATIVIDADE: SIMULADOR DE GOLPES --- */
+    .painel-simulador {
+    background-color: var(--bg-card);
+    border: 3px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 24px;
+    }
+
+    .mensagem-celular {
+    background-color: #e5e7eb;
+    color: black;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px auto;
+    max-width: 350px;
+    border-left: 5px solid var(--cor-primaria);
+    font-family: sans-serif;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .mensagem-celular .remetente {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #4b5563;
+    margin-bottom: 5px;
+    display: block;
+    }
+
+    .mensagem-celular .texto-msg {
+    font-size: 1rem;
+    word-break: break-word;
+    }
+
+    .mensagem-celular .link-falso {
+    color: #2563eb;
+    text-decoration: underline;
+    display: block;
+    margin-top: 5px;
+    }
+
+    .botoes-decisao {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+    }
+
+    .btn-decisao {
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    border: none;
+    flex: 1;
+    max-width: 200px;
+    color: white;
+    transition: transform 0.2s;
+    min-height: 50px;
+    }
+
+    .btn-decisao.confiar {
+    background-color: var(--cor-sucesso);
+    }
+
+    .btn-decisao.bloquear {
+    background-color: var(--cor-alerta);
+    }
+
+    .btn-decisao:hover {
+    transform: scale(1.05);
+    }
+
+    /* Caixa de Resultado do Simulador */
+    .resultado-simulador {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    display: none;
+    text-align: center;
+    font-weight: bold;
+    }
+
+    .resultado-simulador.sucesso {
+    background-color: rgba(22, 163, 74, 0.15);
+    border: 3px solid var(--cor-sucesso);
+    color: var(--cor-sucesso);
+    }
+
+    .resultado-simulador.erro {
+    background-color: rgba(220, 38, 38, 0.15);
+    border: 3px solid var(--cor-alerta);
+    color: var(--cor-alerta);
+    }
+
+    body.alto-contraste .resultado-simulador.sucesso,
+    body.alto-contraste .resultado-simulador.erro {
+    background-color: var(--bg-card);
+    color: var(--texto-principal);
+    border-color: var(--cor-borda);
+    }
+
+    /* --- BOTÃO DE EMERGÊNCIA (TELEFONEÚTIL) --- */
+    .card-contato {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-card);
+    border: 2px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+    }
+
+    .numero-emergencia {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-alerta);
+    }
+
+    body.alto-contraste .numero-emergencia {
+    color: var(--texto-principal);
+    }
+
+    .btn-ligar {
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    }
+
+    body.alto-contraste .btn-ligar {
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    border: 2px solid var(--cor-borda);
+    }
+
+    /* --- LEITOR DE ÁUDIO INTEGRADO --- */
+    .btn-ouvir {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    font-weight: bold;
+    }
+
+    body.alto-contraste .btn-ouvir {
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    border: 2px solid var(--cor-borda);
+    }
+
+    /* --- FOOTER INFORMATIVO --- */
+    footer {
+    background-color: var(--texto-principal);
+    color: var(--bg-card);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    }
+
+    /* --- RESPONSIVIDADE --- */
+    @media (max-width: 600px) {
+    .abas-navegacao {
+    grid-template-columns: 1fr;
+    }
+
+    header h1 {
+    font-size: 1.8rem;
+    }
+
+    .barra-acessibilidade {
+    flex-direction: column;
+    align-items: stretch;
+    }
+
+    .botoes-acessibilidade {
+    justify-content: space-between;
+    }
+    }
+</head>
+
+<body>
+
+    <!-- BARRA DE ACESSIBILIDADE SUPERIOR -->
+    <div class="barra-acessibilidade" role="toolbar" aria-label="Ferramentas de Acessibilidade">
+        <div class="marca-topo">
+            <span>🛡️</span> Viva Seguro
+        </div>
+        <div class="botoes-acessibilidade">
+            <button class="btn-acessibilidade" onclick="ajustarFonte(-2)"
+                aria-label="Diminuir tamanho do texto">A-</button>
+            <button class="btn-acessibilidade" onclick="ajustarFonte(2)"
+                aria-label="Aumentar tamanho do texto">A+</button>
+            <button class="btn-acessibilidade" onclick="alternarContraste()" aria-label="Alternar Alto Contraste">
+                🌓 Contraste
+            </button>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header role="banner">
+        <h1>Viva Seguro na Internet</h1>
+        <p>Aprenda a navegar com segurança, evitar golpes e proteger seus dados de forma simples e direta!</p>
+    </header>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <main class="container">
+
+        <!-- ABAS DE NAVEGAÇÃO -->
+        <nav class="abas-navegacao" role="tablist" aria-label="Guias Principais">
+            <button class="aba-btn ativa" onclick="mudarAba('dicas')" id="tab-dicas" role="tab" aria-selected="true"
+                aria-controls="conteudo-dicas">
+                <span>💡</span>
+                Dicas de Segurança
+            </button>
+            <button class="aba-btn" onclick="mudarAba('treino')" id="tab-treino" role="tab" aria-selected="false"
+                aria-controls="conteudo-treino">
+                <span>🎯</span>
+                Treinar e Praticar
+            </button>
+            <button class="aba-btn" onclick="mudarAba('ajuda')" id="tab-ajuda" role="tab" aria-selected="false"
+                aria-controls="conteudo-ajuda">
+                <span>📞</span>
+                Preciso de Ajuda
+            </button>
+        </nav>
+
+        <!-- SEÇÃO 1: DICAS DE SEGURANÇA -->
+        <section id="conteudo-dicas" class="secao-conteudo ativa" role="tabpanel" aria-labelledby="tab-dicas">
+            <h2 class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden;">Dicas de
+                Segurança</h2>
+
+            <!-- Dica 1 -->
+            <article class="card-dica">
+                <div class="topo-dica">
+                    <span class="icone-dica" aria-hidden="true">🔑</span>
+                    <div>
+                        <h3 class="titulo-dica">Senhas Fortes e Seguras</h3>
+                        <button class="btn-ouvir" onclick="falarTexto('dica-senha')">🔊 Ouvir Dica</button>
+                    </div>
+                </div>
+                <div id="dica-senha">
+                    <p>Crie senhas difíceis de adivinhar. Evite usar datas de nascimento ou sequências simples como
+                        "123456".</p>
+                    <ul class="lista-passos">
+                        <li>Misture letras maiúsculas, minúsculas, números e símbolos (como @, #, !).</li>
+                        <li>Não anote suas senhas no celular ou em papéis fáceis de achar.</li>
+                        <li>Nunca use a mesma senha para tudo (banco, redes sociais e e-mail).</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Dica 2 -->
+            <article class="card-dica">
+                <div class="topo-dica">
+                    <span class="icone-dica" aria-hidden="true">💬</span>
+                    <div>
+                        <h3 class="titulo-dica">Cuidado no WhatsApp</h3>
+                        <button class="btn-ouvir" onclick="falarTexto('dica-whatsapp')">🔊 Ouvir Dica</button>
+                    </div>
+                </div>
+                <div id="dica-whatsapp">
+                    <p>O WhatsApp é ótimo para falar com a família, mas também é usado para golpes.</p>
+                    <ul class="lista-passos">
+                        <li>Se um parente pedir dinheiro por um número novo, ligue para o número antigo dele para
+                            confirmar.</li>
+                        <li>Nunca envie códigos recebidos por SMS para ninguém.</li>
+                        <li>Ative a "Confirmação em duas etapas" nas configurações do seu WhatsApp.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Dica 3 -->
+            <article class="card-dica">
+                <div class="topo-dica">
+                    <span class="icone-dica" aria-hidden="true">🏦</span>
+                    <div>
+                        <h3 class="titulo-dica">Contas Bancárias e PIX</h3>
+                        <button class="btn-ouvir" onclick="falarTexto('dica-banco')">🔊 Ouvir Dica</button>
+                    </div>
+                </div>
+                <div id="dica-banco">
+                    <p>Seu banco nunca ligará pedindo para fazer transferências, PIX ou para confirmar sua senha.</p>
+                    <ul class="lista-passos">
+                        <li>Se receber ligação dizendo que sua conta foi "bloqueada" ou "clonada", desligue
+                            imediatamente.</li>
+                        <li>Ligue diretamente para o número que está atrás do seu cartão de banco caso tenha dúvidas.
+                        </li>
+                        <li>Não faça transferências com pressa ou sob pressão emocional de ligações de estranhos.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <!-- SEÇÃO 2: TREINAR E PRATICAR (SIMULADOR DE GOLPES) -->
+        <section id="conteudo-treino" class="secao-conteudo" role="tabpanel" aria-labelledby="tab-treino">
+            <div class="painel-simulador">
+                <h2>🎯 Jogo do Detetive Digital</h2>
+                <p style="margin-top: 10px; margin-bottom: 20px;">
+                    Analise a mensagem no "celular de mentira" abaixo e decida se ela é <strong>Segura</strong> ou se é
+                    um <strong>Golpe</strong>!
+                </p>
+
+                <!-- Simulador de Celular -->
+                <div class="mensagem-celular" id="tela-celular">
+                    <span class="remetente" id="simulador-remetente">Remetente: Banco Seguro S.A.</span>
+                    <span class="texto-msg" id="simulador-texto">
+                        Prezado cliente, sua conta foi bloqueada por motivos de segurança. Atualize seus dados agora
+                        mesmo clicando no link abaixo para evitar multas.
+                    </span>
+                    <span class="link-falso" id="simulador-link">www.banco-seguro-atualizacao-urgente.com</span>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="botoes-decisao">
+                    <button class="btn-decisao confiar" onclick="responderSimulacao(true)"
+                        aria-label="Acreditar na mensagem e clicar">Confiar e Clicar</button>
+                    <button class="btn-decisao bloquear" onclick="responderSimulacao(false)"
+                        aria-label="Bloquear remetente suspeito">Bloquear e Apagar</button>
+                </div>
+
+                <!-- Área de feedback -->
+                <div id="resultado-simulador" class="resultado-simulador" aria-live="polite"></div>
+
+                <!-- Botão de Próximo Desafio -->
+                <button class="btn-acessibilidade" id="btn-proximo" onclick="carregarNovoDesafio()"
+                    style="margin: 20px auto 0 auto; display: none;">
+                    🔄 Próximo Desafio
+                </button>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: AJUDA E CONTATOS ÚTEIS -->
+        <section id="conteudo-ajuda" class="secao-conteudo" role="tabpanel" aria-labelledby="tab-ajuda">
+            <div class="card-dica">
+                <h2>📞 O que fazer se caiu em um golpe?</h2>
+                <p style="margin-top: 10px; margin-bottom: 25px;">
+                    Não tenha vergonha ou medo. Golpistas são profissionais em enganar as pessoas. Siga estes passos
+                    imediatamente para se proteger:
+                </p>
+
+                <!-- Contato 1 -->
+                <div class="card-contato">
+                    <div>
+                        <strong style="display: block; font-size: 1.2rem;">Ligue para o seu Banco</strong>
+                        <span style="font-size: 0.95rem; color: var(--texto-secundario);">Peça o bloqueio de senhas,
+                            cartões e do aplicativo do celular imediatamente.</span>
+                    </div>
+                    <!-- Link usando telefone fictício ou padrão -->
+                    <a href="tel:0800" class="btn-ligar">📞 Ligar pro Banco</a>
+                </div>
+
+                <!-- Contato 2 -->
+                <div class="card-contato">
+                    <div>
+                        <strong style="display: block; font-size: 1.2rem;">Polícia Militar (Emergência)</strong>
+                        <span style="font-size: 0.95rem; color: var(--texto-secundario);">Em caso de ameaças ou golpes
+                            presenciais.</span>
+                    </div>
+                    <span class="numero-emergencia">190</span>
+                    <a href="tel:190" class="btn-ligar">📞 Ligar 190</a>
+                </div>
+
+                <!-- Contato 3 -->
+                <div class="card-contato">
+                    <div>
+                        <strong style="display: block; font-size: 1.2rem;">Delegacia Virtual (Boletim de
+                            Ocorrência)</strong>
+                        <span style="font-size: 0.95rem; color: var(--texto-secundario);">Registre o ocorrido pela
+                            internet para ajudar a polícia a investigar o golpe.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer role="contentinfo">
+        <p>© 2026 Viva Seguro. Criado com carinho e focado em acessibilidade.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px; opacity: 0.8;">Sempre consulte familiares ou pessoas de confiança
+            antes de enviar dados importantes na internet.</p>
+    </footer>
+
+    <!-- LOGICA E INTERATIVIDADE (JAVASCRIPT) -->
+    <script>
+        // --- 1. CONFIGURAÇÃO DE TAMANHO DE FONTE ---
+        let tamanhoFonteAtual = 18; // Padrão
+
+        function ajustarFonte(mudanca) {
+            tamanhoFonteAtual += mudanca;
+            // Limites seguros de leitura
+            if (tamanhoFonteAtual < 14) tamanhoFonteAtual = 14;
+            if (tamanhoFonteAtual > 28) tamanhoFonteAtual = 28;
+
+            document.body.style.fontSize = tamanhoFonteAtual + 'px';
+        }
+
+        // --- 2. CONFIGURAÇÃO DE ALTO CONTRASTE ---
+        function alternarContraste() {
+            document.body.classList.toggle('alto-contraste');
+        }
+
+        // --- 3. CONTROLE DE ABAS (NAVEGAÇÃO) ---
+        function mudarAba(abaNome) {
+            // Remove classe ativa de todas as abas e conteúdos
+            document.querySelectorAll('.aba-btn').forEach(btn => {
+                btn.classList.remove('ativa');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            document.querySelectorAll('.secao-conteudo').forEach(sec => {
+                sec.classList.remove('ativa');
+            });
+
+            // Ativa o botão selecionado e mostra o respectivo conteúdo
+            const botaoAtivo = document.getElementById('tab-' + abaNome);
+            botaoAtivo.classList.add('ativa');
+            botaoAtivo.setAttribute('aria-selected', 'true');
+
+            document.getElementById('conteudo-' + abaNome).classList.add('ativa');
+
+            // Cancela qualquer áudio em andamento ao mudar de aba
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        // --- 4. LEITOR DE VOZ (TEXT-TO-SPEECH) ---
+        function falarTexto(idElemento) {
+            if ('speechSynthesis' in window) {
+                // Se já estiver falando, para a reprodução atual
+                if (window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                    return;
+                }
+
+                const elemento = document.getElementById(idElemento);
+                // Pega apenas o texto visível dentro da div da dica
+                const textoParaFalar = elemento.innerText || elemento.textContent;
+
+                const fala = new SpeechSynthesisUtterance(textoParaFalar);
+                fala.lang = 'pt-BR';
+                fala.rate = 0.9; // Velocidade levemente reduzida para melhor compreensão de idosos
+
+                window.speechSynthesis.speak(fala);
+            } else {
+                // Caso o navegador antigo não tenha suporte (fallback silencioso)
+                console.log("Seu navegador não oferece suporte à leitura em voz alta.");
+            }
+        }
+
+        // --- 5. LOGICA DO SIMULADOR (DESAFIOS) ---
+        const desafios = [
+            {
+                remetente: "Número desconhecido: (11) 99999-0000",
+                texto: "Oi pai, mudei de número temporariamente devido a um problema no meu celular antigo. Pode me enviar 350 reais para pagar uma conta urgente hoje? Amanhã te devolvo sem falta.",
+                link: "",
+                eGolpe: true,
+                feedbackSucesso: "Excelente escolha! Lembre-se: sempre confirme por telefone ligando para o número antigo do seu familiar ou fazendo perguntas pessoais que só ele saberia responder antes de enviar qualquer dinheiro.",
+                feedbackErro: "Cuidado! Esse é um golpe muito comum do 'Falso Parente'. Golpistas fingem ser filhos ou netos para tirar dinheiro de pessoas da família. Nunca envie PIX sem antes telefonar de volta e falar com a pessoa de viva voz!"
+            },
+            {
+                remetente: "Banco Seguro",
+                texto: "Prezado cliente, identificamos uma compra suspeita em sua conta no valor de R$ 1.500,00 nas Lojas Virtuais. Se você NÃO reconhece essa transação, por favor ligue agora para o número de suporte abaixo:",
+                link: "0800 123-4567 (Número falso)",
+                eGolpe: true,
+                feedbackSucesso: "Ótimo! Você desconfiou. Bancos reais nunca criam pânico pedindo para ligar para números desconhecidos ou links suspeitos. Se estiver preocupado, abra o app oficial do seu banco ou ligue direto para o telefone oficial impresso no verso do seu cartão físico.",
+                feedbackErro: "Esse é o famoso 'Golpe da Falsa Central'! O número de suporte informado costuma ser uma farsa em que golpistas simulam o banco para roubar suas senhas pessoais. Nunca ligue para contatos indicados por mensagens."
+            },
+            {
+                remetente: "Correios Brasil",
+                texto: "Sua encomenda internacional chegou ao nosso centro de distribuição, mas está retida aguardando pagamento de taxa alfandegária. Clique para regularizar e receber sua encomenda:",
+                link: "www.correios-taxa-vencida-br.com",
+                eGolpe: true,
+                feedbackSucesso: "Parabéns, você é um detetive exemplar! Golpistas criam sites falsos simulando os Correios para cobrar taxas que não existem ou para roubar dados de cartões de crédito. Sempre rastreie o objeto direto pelo site oficial dos Correios.",
+                feedbackErro: "Atenção: esse é o 'Golpe da Entrega Presa'. Os Correios não mandam links urgentes cobrando taxas imediatas por mensagens sem que você faça o rastreio oficial no site deles."
+            }
+        ];
+
+        let indiceDesafioAtual = 0;
+
+        function carregarNovoDesafio() {
+            // Sorteia ou avança o desafio
+            indiceDesafioAtual = (indiceDesafioAtual + 1) % desafios.length;
+            const desafio = desafios[indiceDesafioAtual];
+
+            document.getElementById('simulador-remetente').innerText = "Remetente: " + desafio.remetente;
+            document.getElementById('simulador-texto').innerText = desafio.texto;
+
+            const linkEl = document.getElementById('simulador-link');
+            if (desafio.link) {
+                linkEl.innerText = desafio.link;
+                linkEl.style.display = 'block';
+            } else {
+                linkEl.style.display = 'none';
+            }
+
+            // Oculta feedback e botão de próximo
+            const divResultado = document.getElementById('resultado-simulador');
+            divResultado.style.display = 'none';
+            divResultado.className = 'resultado-simulador';
+            document.getElementById('btn-proximo').style.display = 'none';
+        }
+
+        function responderSimulacao(escolheuConfiar) {
+            const desafio = desafios[indiceDesafioAtual];
+            const divResultado = document.getElementById('resultado-simulador');
+            divResultado.style.display = 'block';
+
+            // No nosso simulador, todas as mensagens propostas são GOLPES (eGolpe = true)
+            // Portanto, o acerto é SEMPRE escolher "Bloquear e Apagar" (escolheuConfiar = false)
+            if (!escolheuConfiar && desafio.eGolpe) {
+                // Acertou que era golpe
+                divResultado.className = 'resultado-simulador sucesso';
+                divResultado.innerHTML = `🎉 <strong>Você Acertou! É um GOLPE!</strong><br><br>${desafio.feedbackSucesso}`;
+            } else {
+                // Errou e confiaria no golpe
+                divResultado.className = 'resultado-simulador erro';
+                divResultado.innerHTML = `⚠️ <strong>Atenção! Isso era um GOLPE!</strong><br><br>${desafio.feedbackErro}`;
+            }
+
+            // Exibe o botão para ir para o próximo desafio
+            document.getElementById('btn-proximo').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
